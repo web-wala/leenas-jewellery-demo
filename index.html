@@ -37,6 +37,32 @@ nav a{opacity:.9}nav a:hover{color:var(--gold2)}
 .iconbtn{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:17px;display:grid;place-items:center;transition:.2s}
 .iconbtn:hover{background:var(--gold);color:var(--maroon)}
 .badge[hidden]{display:none}.badge{position:absolute;top:-4px;right:-4px;background:#c4002f;color:#fff;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+
+/* ===== Sunehra Robot (AI Helper) — pura screen ghoomta hai ===== */
+#goldRobot{position:fixed;left:0;top:0;width:86px;height:100px;z-index:67;pointer-events:none;will-change:transform;filter:drop-shadow(0 14px 18px rgba(70,40,0,.38))}
+#goldRobot .rbtn{pointer-events:auto;width:86px;height:92px;background:none;border:none;padding:0;cursor:pointer;position:relative;display:block}
+#goldRobot .flip{transition:transform .35s ease}
+#goldRobot .bob{animation:rbob 1.6s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes rbob{0%,100%{transform:translateY(0) rotate(-1.2deg)}50%{transform:translateY(-7px) rotate(1.2deg)}}
+#goldRobot .arm-wave{transform-origin:88% 62%;animation:rwave 2.2s ease-in-out infinite}
+@keyframes rwave{0%,72%,100%{transform:rotate(0deg)}78%{transform:rotate(-38deg)}86%{transform:rotate(-12deg)}94%{transform:rotate(-38deg)}}
+#goldRobot .eye{animation:rblink 4.4s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes rblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+#goldRobot .gem{animation:rshine 1.8s ease-in-out infinite}
+@keyframes rshine{0%,100%{opacity:.75}50%{opacity:1}}
+#goldRobot .bubble{position:absolute;bottom:96px;left:50%;transform:translate(-50%,8px) scale(.9);background:#fffdf7;color:#5c0d1e;font-weight:800;font-size:13px;padding:8px 13px;border-radius:16px;border:2px solid var(--gold);box-shadow:0 12px 26px rgba(0,0,0,.28);white-space:nowrap;opacity:0;pointer-events:none;transition:.3s}
+#goldRobot .bubble:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--gold)}
+#goldRobot .bubble.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#goldRobot.bubble-left .bubble{left:auto;right:-6px;transform:translate(0,8px) scale(.9)}
+#goldRobot.bubble-left .bubble.show{transform:translate(0,0) scale(1)}
+#goldRobot.bubble-left .bubble:after{left:auto;right:26px;transform:none}
+#goldRobot.bubble-right .bubble{left:-6px;transform:translate(0,8px) scale(.9)}
+#goldRobot.bubble-right .bubble.show{transform:translate(0,0) scale(1)}
+#goldRobot.bubble-right .bubble:after{left:26px;transform:none}
+#goldRobot .park{pointer-events:auto;position:absolute;top:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--maroon);color:var(--gold2);font-size:13px;font-weight:900;line-height:1;border:2px solid var(--gold2);cursor:pointer;z-index:2;display:grid;place-items:center;padding:0}
+#goldRobot .rlabel{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--maroon);font-size:10px;font-weight:900;padding:2px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+@media(max-width:640px){#goldRobot{width:62px;height:76px}#goldRobot .rbtn{width:62px;height:68px}#goldRobot .bubble{bottom:72px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){#goldRobot .bob,#goldRobot .arm-wave,#goldRobot .eye,#goldRobot .gem{animation:none}}
 @media(max-width:820px){nav{display:none}}
 .hero-space{height:340vh;background:var(--maroon)}
 .hero{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--maroon)}
@@ -476,9 +502,67 @@ footer .foot-grid a:hover{color:var(--gold2)}
   <a class="soc wa" href="https://wa.me/917447445050?text=Namaste%2C%20mujhe%20designs%20dekhne%20hain" target="_blank" rel="noopener" aria-label="WhatsApp par order karo"><svg><use href="#i-wa"/></svg></a>
   <a class="soc ig" href="https://www.instagram.com/leenas_jewelry/" target="_blank" rel="noopener" aria-label="Instagram @leenas_jewelry"><svg><use href="#i-ig"/></svg></a>
 </div>
-<button class="ai-fab magnetic" id="aiFab">✦ AI Helper</button>
+
+<div id="goldRobot" aria-live="polite">
+  <div class="bubble" id="robotBubble">Design dekhna hai?</div>
+  <button class="park" id="robotPark" aria-label="Robot ko corner me park karo" title="Corner me park karo">−</button>
+  <button class="rbtn" id="aiFab" aria-label="Sunehre robot se baat karo — AI Helper khulega" title="Mujhse poochho!">
+    <div class="flip" id="robotFlip"><div class="bob">
+    <svg viewBox="0 0 120 128" width="100%" height="100%" role="img" aria-label="Sunehra robot">
+      <defs>
+        <linearGradient id="rgold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#f6c453"/>
+          <stop offset=".7" stop-color="#d99a26"/><stop offset="1" stop-color="#a96f0e"/>
+        </linearGradient>
+        <linearGradient id="rgold2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#c98a1b"/>
+        </linearGradient>
+        <radialGradient id="reye" cx=".5" cy=".45" r=".6">
+          <stop offset="0" stop-color="#d8fbff"/><stop offset=".55" stop-color="#37d5e8"/><stop offset="1" stop-color="#0b7d94"/>
+        </radialGradient>
+        <radialGradient id="rruby" cx=".4" cy=".35" r=".75">
+          <stop offset="0" stop-color="#ffb3c2"/><stop offset=".5" stop-color="#e01e4f"/><stop offset="1" stop-color="#8f0f31"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="60" cy="121" rx="30" ry="5.5" fill="rgba(70,40,0,.28)"/>
+      <!-- antenna + gem -->
+      <line x1="60" y1="26" x2="60" y2="12" stroke="#a96f0e" stroke-width="4" stroke-linecap="round"/>
+      <circle class="gem" cx="60" cy="9" r="7" fill="url(#rruby)" stroke="#f6c453" stroke-width="2"/>
+      <circle cx="57.5" cy="6.5" r="2" fill="#fff" opacity=".9"/>
+      <!-- kaan / ear caps -->
+      <rect x="8" y="44" width="10" height="22" rx="5" fill="url(#rgold2)" stroke="#8a5a08" stroke-width="1.5"/>
+      <rect x="102" y="44" width="10" height="22" rx="5" fill="url(#rgold2)" stroke="#8a5a08" stroke-width="1.5"/>
+      <!-- sir / head -->
+      <rect x="16" y="24" width="88" height="62" rx="26" fill="url(#rgold)" stroke="#8a5a08" stroke-width="2"/>
+      <rect x="25" y="33" width="70" height="44" rx="20" fill="#3a1408"/>
+      <circle class="eye" cx="45" cy="52" r="7.5" fill="url(#reye)"/>
+      <circle class="eye" cx="75" cy="52" r="7.5" fill="url(#reye)"/>
+      <circle cx="42.5" cy="49.5" r="2.2" fill="#fff"/><circle cx="72.5" cy="49.5" r="2.2" fill="#fff"/>
+      <path d="M50 66 Q60 73 70 66" fill="none" stroke="#ffd76e" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="34" cy="63" r="4.5" fill="#ff9db1" opacity=".75"/>
+      <circle cx="86" cy="63" r="4.5" fill="#ff9db1" opacity=".75"/>
+      <!-- gale ka haar -->
+      <path d="M42 86 Q60 98 78 86" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="0.1 6" stroke-linecap="round"/>
+      <!-- baayein haath -->
+      <path d="M34 94 Q16 100 14 112" fill="none" stroke="url(#rgold2)" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="14" cy="113" r="6.5" fill="url(#rgold)" stroke="#8a5a08" stroke-width="1.5"/>
+      <!-- daayein haath (wave) -->
+      <g class="arm-wave">
+        <path d="M86 94 Q104 88 107 74" fill="none" stroke="url(#rgold2)" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="108" cy="72" r="6.5" fill="url(#rgold)" stroke="#8a5a08" stroke-width="1.5"/>
+      </g>
+      <!-- shareer / body -->
+      <rect x="34" y="86" width="52" height="30" rx="15" fill="url(#rgold)" stroke="#8a5a08" stroke-width="2"/>
+      <path class="gem" d="M60 108 C48 98 52 89 60 95 C68 89 72 98 60 108Z" fill="url(#rruby)" stroke="#fff3c4" stroke-width="1.5"/>
+      <!-- hover base -->
+      <ellipse cx="60" cy="117" rx="24" ry="5" fill="url(#rgold2)" stroke="#8a5a08" stroke-width="1.5"/>
+    </svg>
+    </div></div>
+    <span class="rlabel">✦ Poochho!</span>
+  </button>
+</div>
 <div class="ai-panel" id="aiPanel">
-  <div class="ai-head"><b>Leena's AI Helper</b><small>24x7 jawab — design, daam, delivery, order</small></div>
+  <div class="ai-head"><b>Sunehra Robot ✦ Leena's Helper</b><small>24x7 jawab — design, daam, delivery, order</small></div>
   <div class="ai-msgs" id="aiMsgs"></div>
   <div class="chips" id="aiChips"></div>
   <form class="ai-in" id="aiForm"><input id="aiInput" placeholder="Poochho… ring ka daam?" autocomplete="off"><button type="submit" aria-label="Bhejo">➤</button></form>
@@ -714,8 +798,84 @@ const aiPanel=$('#aiPanel'),aiMsgs=$('#aiMsgs');
 let aiOpened=false;
 $('#aiFab').onclick=()=>{
   aiPanel.classList.toggle('show');
-  if(!aiOpened){aiOpened=true;botSay("Namaste! Main Leena's Jewellery ka AI Helper hoon ✦ Design, daam, delivery — jo poochna hai poochho. Order WhatsApp <b>7447445050</b> par hota hai.")}
+  if(!aiOpened){aiOpened=true;botSay("Namaste! Main Leena's Jewellery ka Sunehra Robot hoon ✦ Design, daam, delivery — jo poochna hai poochho. Order WhatsApp <b>7447445050</b> par hota hai.")}
 };
+
+/* ===== Sunehra robot: pura screen ghoomna ===== */
+(function(){
+  const robot=$('#goldRobot'),flip=$('#robotFlip'),bubble=$('#robotBubble'),parkBtn=$('#robotPark');
+  if(!robot)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const LINES=['Design dekhna hai?','Price poochho!','Order karna hai?','Ring sirf ₹500!','Necklace set par 15% OFF!','Mujh par click karo ✦','Mangalsutra banwana hai?'];
+  let x=innerWidth-110,y=innerHeight-150,tx=x,ty=y,parked=reduced,lineI=0,pauseUntil=0,bubbleTimer=0;
+  const W=()=>robot.offsetWidth,H=()=>robot.offsetHeight;
+  function bounds(){return{minX:6,maxX:Math.max(6,innerWidth-W()-6),minY:104,maxY:Math.max(110,innerHeight-H()-8)}}
+  function clamp(){const b=bounds();x=Math.min(b.maxX,Math.max(b.minX,x));y=Math.min(b.maxY,Math.max(b.minY,y))}
+  function parkPos(){const b=bounds();return{x:b.maxX,y:b.maxY}}
+  function pickTarget(){
+    const b=bounds();let px,py,tries=0;
+    do{
+      const r=Math.random();
+      if(r<.45){ /* kinare / neeche zyada */
+        px=b.minX+Math.random()*(b.maxX-b.minX);
+        py=b.maxY-Math.random()*Math.min(190,b.maxY-b.minY);
+      }else if(r<.75){ /* left ya right kinara, upar-neeche */
+        px=Math.random()<.5?b.minX+Math.random()*70:b.maxX-Math.random()*70;
+        py=b.minY+Math.random()*(b.maxY-b.minY);
+      }else{ /* pura screen kahin bhi */
+        px=b.minX+Math.random()*(b.maxX-b.minX);
+        py=b.minY+Math.random()*(b.maxY-b.minY);
+      }
+      tries++;
+    }while(tries<12&&((px<86&&py>innerHeight-190)||Math.hypot(px-x,py-y)<130)); /* float socials se bacho */
+    tx=px;ty=py;
+  }
+  function say(){
+    bubble.textContent=LINES[lineI++%LINES.length];
+    robot.classList.toggle('bubble-left',x>innerWidth-190);
+    robot.classList.toggle('bubble-right',x<110);
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimer);bubbleTimer=setTimeout(()=>bubble.classList.remove('show'),4200);
+  }
+  function frame(now){
+    const chatOpen=aiPanel.classList.contains('show');
+    const drawerOpen=document.querySelector('.drawer.show,.modal.show');
+    if(parked||chatOpen||drawerOpen){
+      const b=bounds();
+      const p=drawerOpen&&!chatOpen?{x:b.minX,y:Math.max(b.minY,b.maxY-140)}:parkPos();
+      x+=(p.x-x)*.08;y+=(p.y-y)*.08;
+    }else if(now<pauseUntil){
+      /* ruka hai, wave/bob CSS se */
+    }else{
+      const dx=tx-x,dy=ty-y,d=Math.hypot(dx,dy);
+      if(d<4){pauseUntil=now+1400+Math.random()*2000;if(Math.random()<.75)say();pickTarget();}
+      else{
+        const sp=Math.min(3.2,d*.025+1.3);
+        x+=dx/d*sp;y+=dy/d*sp;
+        if(Math.abs(dx)>6)flip.style.transform=dx<0?'scaleX(-1)':'scaleX(1)';
+      }
+    }
+    clamp();
+    robot.classList.toggle('bubble-left',x>innerWidth-200);
+    robot.classList.toggle('bubble-right',x<120);
+    robot.style.transform=`translate(${x}px,${y}px)`;
+    requestAnimationFrame(frame);
+  }
+  clamp();pickTarget();
+  robot.style.transform=`translate(${x}px,${y}px)`;
+  setTimeout(say,900);
+  requestAnimationFrame(frame);
+  addEventListener('resize',()=>{clamp();if(parked){const p=parkPos();x=p.x;y=p.y}pickTarget()});
+  parkBtn.onclick=e=>{
+    e.stopPropagation();parked=!parked;
+    parkBtn.textContent=parked?'↗':'−';
+    parkBtn.setAttribute('aria-label',parked?'Robot ko phir ghoomne do':'Robot ko corner me park karo');
+    parkBtn.title=parked?'Phir ghoomne do':'Corner me park karo';
+    if(!parked)pickTarget();
+  };
+  window.__robot={get pos(){return{x,y}},get parked(){return parked}};
+})();
+
 function addMsg(html,me){const d=document.createElement('div');d.className='msg '+(me?'me':'bot');d.innerHTML=html;aiMsgs.appendChild(d);aiMsgs.scrollTop=aiMsgs.scrollHeight}
 function botSay(html){const t=document.createElement('div');t.className='msg bot';t.textContent='…';aiMsgs.appendChild(t);aiMsgs.scrollTop=aiMsgs.scrollHeight;
   setTimeout(()=>{t.innerHTML=html;aiMsgs.scrollTop=aiMsgs.scrollHeight},450)}
