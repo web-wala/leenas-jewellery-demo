@@ -307,6 +307,12 @@ footer .foot-grid a:hover{color:var(--gold2)}
 .btn-ig{background:linear-gradient(45deg,#fa7e1e,#d62976,#962fbf);color:#fff}
 .btn-yt{background:#ff0000;color:#fff}
 @media(max-width:820px){.announce{font-size:11px}header{top:42px}.socials .soc{width:32px;height:32px}.logo{font-size:17px}.hbar{gap:8px;padding:10px 12px}.hicons{margin-left:0}.iconbtn{width:34px;height:34px}}
+/* ===== Admin button — cart ke bagal me ===== */
+.adminbtn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--maroon);font-weight:900;font-size:13.5px;letter-spacing:.3px;border:1.5px solid rgba(255,255,255,.65);box-shadow:0 6px 16px rgba(233,182,79,.35),inset 0 1px 2px rgba(255,255,255,.7);transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.adminbtn:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 10px 24px rgba(233,182,79,.55)}
+.adminbtn .gear{font-size:16px;line-height:1}
+.admin{scroll-margin-top:130px}
+@media(max-width:820px){.hbar{gap:5px;padding:10px 8px}.logo{font-size:13.5px}.logo small{font-size:8px;letter-spacing:1.5px}.socials{gap:5px}.socials .soc{width:25px;height:25px}.socials .soc svg{width:14px;height:14px}.hicons{gap:5px;margin-left:auto}.iconbtn{width:28px;height:28px;font-size:14px}.adminbtn{height:28px;padding:0 8px;font-size:11px;gap:3px}.adminbtn .gear{font-size:12px}}
 </style>
 </head>
 <body>
@@ -334,6 +340,7 @@ footer .foot-grid a:hover{color:var(--gold2)}
     <div class="hicons">
       <button class="iconbtn" id="wishBtn" aria-label="Wishlist">♡<span class="badge" id="wishCount" hidden>0</span></button>
       <button class="iconbtn" id="cartBtn" aria-label="Cart">🛒<span class="badge" id="cartCount" hidden>0</span></button>
+      <button class="adminbtn" id="adminBtn" aria-label="Admin Panel kholo" title="Admin Panel"><span class="gear">⚙️</span>Admin</button>
     </div>
   </div>
 </header>
@@ -1077,6 +1084,8 @@ $('#adminForm').onsubmit=e=>{
   document.getElementById('collection').scrollIntoView({behavior:'smooth'});
 };
 $('#resetData').onclick=()=>{products=structuredClone(DEFAULTS);cart={};wish=[];enquiries=[];save();badges();renderGrid();renderAdmin();toast('Demo data reset ho gaya')};
+function openAdmin(){const a=$('#admin');a.classList.add('show');renderAdmin();a.scrollIntoView({behavior:'smooth',block:'start'})}
+$('#adminBtn').onclick=openAdmin;
 $('#adminLink').onclick=()=>{$('#admin').classList.add('show');renderAdmin()};
 
 
