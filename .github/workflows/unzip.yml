@@ -1,0 +1,30 @@
+name: Unzip demo site
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract site files to repo root
+        run: |
+          mkdir -p /tmp/site
+          unzip -o leenas-jewellery-demo.zip -d /tmp/site
+          rm -rf /tmp/site/__MACOSX
+          if [ -f /tmp/site/index.html ]; then
+            cp -a /tmp/site/. .
+          else
+            inner=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
+            test -n "$inner"
+            cp -a "$(dirname "$inner")/." .
+          fi
+          rm -f leenas-jewellery-demo.zip
+          rm -rf .github __MACOSX
+          ls -la
+          test -f index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add demo website files"
+          git push
