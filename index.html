@@ -38,27 +38,24 @@ nav a{opacity:.9}nav a:hover{color:var(--gold2)}
 .iconbtn:hover{background:var(--gold);color:var(--maroon)}
 .badge[hidden]{display:none}.badge{position:absolute;top:-4px;right:-4px;background:#c4002f;color:#fff;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
 @media(max-width:820px){nav{display:none}}
-.hero-space{height:150vh;background:var(--maroon)}
-.hero{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--maroon)}
-.hero-media{position:absolute;inset:0;transform-origin:center;will-change:transform,border-radius;overflow:hidden}
-.hero-media video{width:100%;height:100%;object-fit:cover}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,13,.25),transparent 35%,transparent 55%,rgba(42,6,13,.88));pointer-events:none}
-.hero-copy{position:absolute;left:0;right:0;bottom:9vh;text-align:center;color:#fff;padding:0 20px;will-change:opacity,transform}
-.hero-copy .kicker{letter-spacing:4px;font-size:12px;font-weight:800;color:var(--gold2);text-transform:uppercase}
-.hero-copy h1{font-size:clamp(34px,6vw,68px);font-weight:900;line-height:1.05;margin:10px 0;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.hero-space{height:340vh;background:var(--maroon)}
+.hero{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--maroon)}
+.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media canvas,.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,6,13,.25),transparent 35%,transparent 62%,rgba(42,6,13,.72));pointer-events:none}
+.hero-copy{position:absolute;left:0;right:0;bottom:8vh;text-align:center;color:#fff;padding:0 20px;will-change:opacity,transform;opacity:0;pointer-events:none}
+.hero-copy .kicker{display:none;letter-spacing:4px;font-size:12px;font-weight:800;color:var(--gold2);text-transform:uppercase}
+.hero-copy h1{display:none;font-size:clamp(26px,4vw,44px);font-weight:900;line-height:1.05;margin:10px 0;text-shadow:0 4px 30px rgba(0,0,0,.6)}
 .hero-copy h1 em{color:var(--gold2)}
-.hero-copy p{max-width:640px;margin:0 auto 22px;color:#f3e3c8;font-size:clamp(15px,2vw,18px)}
+.hero-copy p{max-width:640px;margin:0 auto 16px;display:none;color:#f3e3c8;font-size:clamp(15px,2vw,18px)}
 .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:15px;transition:transform .15s;will-change:transform}
 .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--maroon);box-shadow:0 10px 30px rgba(233,182,79,.35)}
 .btn-wa{background:var(--green);color:#fff}
 .scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#f3e3c8;font-size:12px;letter-spacing:3px;animation:bob 1.8s infinite}
 @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
-.hero-mini{position:fixed;right:16px;bottom:96px;width:190px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;z-index:55;box-shadow:0 16px 40px rgba(0,0,0,.45);border:2px solid var(--gold);opacity:0;pointer-events:none;transform:translateY(16px) scale(.9);transition:.45s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}
-.hero-mini.show{opacity:1;pointer-events:auto;transform:none}
-.hero-mini video{width:100%;height:100%;object-fit:cover}
-.hero-mini span{position:absolute;left:8px;bottom:6px;color:#fff;font-size:11px;font-weight:800;text-shadow:0 2px 8px #000}
-@media(max-width:640px){.hero-mini{width:140px;bottom:88px}}
+.hero-progress{position:absolute;left:50%;bottom:52px;transform:translateX(-50%);width:min(220px,60vw);height:3px;border-radius:3px;background:rgba(247,217,138,.25);overflow:hidden}
+.hero-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px}
 .trust{background:var(--maroon2);color:#f7e7c6}
 .trust .wrap{display:flex;flex-wrap:wrap;gap:14px 34px;justify-content:center;padding-top:16px;padding-bottom:16px;font-weight:700;font-size:14px}
 .trust b{color:var(--gold2)}
@@ -201,7 +198,8 @@ footer p{margin-top:10px;font-size:14px;line-height:1.7}
 <div class="hero-space" id="top">
   <div class="hero">
     <div class="hero-media" id="heroMedia">
-      <video id="heroVideo" src="assets/hero.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline></video>
+      <img id="heroPoster" src="assets/frames/frame-001.webp" alt="Sone ki anguthi Leena's Jewellery ke naam ke saath">
+      <canvas id="heroCanvas" aria-label="Scroll karne par anguthi ludhakti hui center me aati hai aur Leena's Jewellery naam ek ek akshar karke aata hai"></canvas>
     </div>
     <div class="hero-shade"></div>
     <div class="hero-copy" id="heroCopy">
@@ -213,13 +211,9 @@ footer p{margin-top:10px;font-size:14px;line-height:1.7}
         <a class="btn btn-wa magnetic" href="https://wa.me/917447445050?text=Namaste%2C%20mujhe%20Leena's%20Jewellery%20ke%20designs%20dekhne%20hain" target="_blank" rel="noopener">WhatsApp Karo</a>
       </div>
     </div>
+    <div class="hero-progress" id="heroProgress"><i></i></div>
     <div class="scroll-hint" id="scrollHint">SCROLL KARO ↓</div>
   </div>
-</div>
-
-<div class="hero-mini" id="heroMini" title="Upar jao">
-  <video src="assets/hero.mp4" muted loop playsinline id="miniVideo"></video>
-  <span>Leena's Jewellery ✦</span>
 </div>
 
 <div class="trust"><div class="wrap">
@@ -401,22 +395,73 @@ const money=n=>'₹'+n.toLocaleString('en-IN');
 const priceHtml=p=>p.price?money(p.price)+(p.cat==='Necklace Sets'?' <small>15% offer WhatsApp par confirm</small>':''):'<small>WhatsApp par price poochho</small>';
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 
-const heroMedia=$('#heroMedia'),heroCopy=$('#heroCopy'),heroMini=$('#heroMini'),miniVideo=$('#miniVideo');
-function onScroll(){
-  const p=Math.min(1,Math.max(0,scrollY/(innerHeight*.85)));
-  heroMedia.style.transform=`scale(${1-p*.62}) translateY(${p*-6}vh)`;
-  heroMedia.style.borderRadius=(p*36)+'px';
-  heroMedia.style.boxShadow=p>.05?'0 40px 90px rgba(0,0,0,.55)':'none';
-  heroCopy.style.opacity=Math.max(0,1-p*1.6);
-  heroCopy.style.transform=`translateY(${p*60}px)`;
-  $('#scrollHint').style.opacity=Math.max(0,1-p*3);
-  const mini=p>.92;
-  heroMini.classList.toggle('show',mini);
-  if(mini&&miniVideo.paused)miniVideo.play().catch(()=>{});
-  if(!mini&&!miniVideo.paused)miniVideo.pause();
+/* Scroll-scrubbed hero: scroll = animation. Ring bahar se ludhakti hai,
+   center me rukti hai, naam ek ek akshar karke aata hai. Upar scroll = reverse. */
+const heroCopy=$('#heroCopy'),heroSpace=document.querySelector('.hero-space');
+const canvas=$('#heroCanvas'),ctx=canvas.getContext('2d'),poster=$('#heroPoster');
+const FRAME_COUNT=120,frames=new Array(FRAME_COUNT);
+let framesReady=0,targetFrame=0,shownFrame=0,lastDrawn=-1;
+function frameSrc(i){return 'assets/frames/frame-'+String(i+1).padStart(3,'0')+'.webp'}
+function loadFrame(i){
+  if(frames[i])return;
+  const img=new Image();frames[i]=img;
+  img.onload=()=>{framesReady++;if(i===0)drawFrame(0,true)};
+  img.onerror=()=>{frames[i]=null;if(i===0)poster.src='assets/poster.jpg'};
+  img.src=frameSrc(i);
 }
-addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});onScroll();
-heroMini.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* Pehle har 6th frame (turant scrub), phir baaki background me */
+for(let i=0;i<FRAME_COUNT;i+=6)loadFrame(i);
+loadFrame(FRAME_COUNT-1);
+let fillIdx=0;
+(function fill(){while(fillIdx<FRAME_COUNT&&frames[fillIdx])fillIdx++;
+  if(fillIdx<FRAME_COUNT){loadFrame(fillIdx);setTimeout(fill,30)}})();
+function nearestLoaded(i){
+  if(frames[i]&&frames[i].complete&&frames[i].naturalWidth)return frames[i];
+  for(let d=1;d<FRAME_COUNT;d++){
+    const a=frames[i-d],b=frames[i+d];
+    if(a&&a.complete&&a.naturalWidth)return a;
+    if(b&&b.complete&&b.naturalWidth)return b;
+  }
+  return null;
+}
+function sizeCanvas(){
+  const dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);
+  lastDrawn=-1;drawFrame(Math.round(shownFrame),true);
+}
+function drawFrame(i,force){
+  if(i===lastDrawn&&!force)return;
+  const img=nearestLoaded(i);if(!img)return;
+  const cw=canvas.width,ch=canvas.height;
+  /* Portrait phone: poora 16:9 frame dikhao, naam kate nahi. Landscape: cover. */
+  const s=cw<ch?cw/img.naturalWidth:Math.max(cw/img.naturalWidth,ch/img.naturalHeight);
+  const w=img.naturalWidth*s,h=img.naturalHeight*s;
+  ctx.fillStyle='#2a060d';ctx.fillRect(0,0,cw,ch);
+  ctx.drawImage(img,(cw-w)/2,(ch-h)/2,w,h);
+  lastDrawn=i;poster.style.visibility='hidden';
+}
+function heroProgress(){
+  const r=heroSpace.getBoundingClientRect();
+  const total=heroSpace.offsetHeight-innerHeight;
+  return Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+}
+const progressBar=$('#heroProgress i'),scrollHint=$('#scrollHint');
+function heroTick(){
+  const p=heroProgress();
+  targetFrame=p*(FRAME_COUNT-1);
+  shownFrame+=(targetFrame-shownFrame)*.16;
+  if(Math.abs(targetFrame-shownFrame)<.01)shownFrame=targetFrame;
+  drawFrame(Math.round(shownFrame));
+  progressBar.style.width=(p*100)+'%';
+  scrollHint.style.opacity=p>.04?Math.max(0,1-(p-.04)*8):1;
+  const copyP=Math.min(1,Math.max(0,(p-.86)/.14));
+  heroCopy.style.opacity=copyP;
+  heroCopy.style.transform=`translateY(${(1-copyP)*36}px)`;
+  heroCopy.style.pointerEvents=copyP>.6?'auto':'none';
+  requestAnimationFrame(heroTick);
+}
+sizeCanvas();addEventListener('resize',sizeCanvas);
+requestAnimationFrame(heroTick);
 
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
